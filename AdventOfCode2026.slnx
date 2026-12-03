@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="AdventOfCode2026.Benchmarks.SourceGenerators/AdventOfCode2026.Benchmarks.SourceGenerators.csproj" />
+  <Project Path="AdventOfCode2026.Benchmarks/AdventOfCode2026.Benchmarks.csproj" />
+  <Project Path="AdventOfCode2026.Console/AdventOfCode2026.Console.csproj" />
+  <Project Path="AdventOfCode2026/AdventOfCode2026.csproj" />
+</Solution>
