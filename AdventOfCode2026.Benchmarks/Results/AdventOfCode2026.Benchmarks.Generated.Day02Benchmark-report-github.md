@@ -1,24 +1,24 @@
 ```
 
-BenchmarkDotNet v0.16.0-preview.2, Windows 11 (10.0.26300.10075)
-AMD Ryzen 9 9900X 4.40GHz, 1 CPU, 24 logical and 12 physical cores
-Memory: 61,65 GB Total, 41,8 GB Available
-.NET SDK 11.0.100-rc.3.26522.148
-  [Host]     : .NET 11.0.0 (11.0.0-rc.3.26522.148, 11.0.26.52348), X64 RyuJIT x86-64-v4
-  DefaultJob : .NET 11.0.0 (11.0.0-rc.3.26522.148, 11.0.26.52348), X64 RyuJIT x86-64-v4
+BenchmarkDotNet v0.16.0-preview.2, Windows 11 (10.0.26300.9974)
+AMD Ryzen 7 7700X 4.50GHz, 1 CPU, 16 logical and 8 physical cores
+Memory: 31,1 GB Total, 16,59 GB Available
+.NET SDK 11.0.100
+  [Host]     : .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4 [AttachedDebugger]
+  DefaultJob : .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4
 
 
 ```
-| Method      | Categories | Input     | Mean       | Error    | StdDev   | StdErr  | Min        | Q1         | Median     | Q3         | Max        | Op/s        | Allocated |
-|------------ |----------- |---------- |-----------:|---------:|---------:|--------:|-----------:|-----------:|-----------:|-----------:|-----------:|------------:|----------:|
-| Noe_Part1   | Part 1     | Amber.txt |   359.7 ns |  6.63 ns |  6.20 ns | 1.60 ns |   351.4 ns |   354.5 ns |   358.9 ns |   364.1 ns |   372.5 ns | 2,780,175.6 |         - |
-| Amber_Part1 | Part 1     | Amber.txt | 1,999.2 ns | 15.61 ns | 13.84 ns | 3.70 ns | 1,984.1 ns | 1,988.8 ns | 1,994.8 ns | 2,009.8 ns | 2,026.5 ns |   500,197.7 |         - |
-|             |            |           |            |          |          |         |            |            |            |            |            |             |           |
-| Noe_Part1   | Part 1     | Noe.txt   |   374.4 ns |  6.94 ns |  7.13 ns | 1.73 ns |   367.8 ns |   370.2 ns |   372.3 ns |   374.2 ns |   390.4 ns | 2,671,137.6 |         - |
-| Amber_Part1 | Part 1     | Noe.txt   | 2,101.0 ns | 39.87 ns | 37.29 ns | 9.63 ns | 2,073.4 ns | 2,076.1 ns | 2,083.4 ns | 2,104.6 ns | 2,179.3 ns |   475,973.3 |         - |
-|             |            |           |            |          |          |         |            |            |            |            |            |             |           |
-| Amber_Part2 | Part 2     | Amber.txt |   484.8 ns |  8.74 ns |  8.17 ns | 2.11 ns |   471.8 ns |   478.1 ns |   487.7 ns |   491.6 ns |   496.1 ns | 2,062,914.7 |         - |
-| Noe_Part2   | Part 2     | Amber.txt | 1,514.7 ns | 23.45 ns | 21.94 ns | 5.66 ns | 1,486.5 ns | 1,498.9 ns | 1,508.3 ns | 1,528.3 ns | 1,562.5 ns |   660,194.1 |         - |
-|             |            |           |            |          |          |         |            |            |            |            |            |             |           |
-| Amber_Part2 | Part 2     | Noe.txt   |   469.4 ns |  7.44 ns |  6.60 ns | 1.76 ns |   458.2 ns |   464.3 ns |   469.1 ns |   475.2 ns |   479.4 ns | 2,130,424.8 |         - |
-| Noe_Part2   | Part 2     | Noe.txt   | 1,468.1 ns | 28.22 ns | 26.40 ns | 6.82 ns | 1,442.9 ns | 1,448.1 ns | 1,455.1 ns | 1,485.3 ns | 1,513.3 ns |   681,166.1 |         - |
+| Method      | Categories | Input     | Mean       | Error   | StdDev  | StdErr  | Min        | Q1         | Median     | Q3         | Max        | Op/s        | Allocated |
+|------------ |----------- |---------- |-----------:|--------:|--------:|--------:|-----------:|-----------:|-----------:|-----------:|-----------:|------------:|----------:|
+| Noe_Part1   | Part 1     | Amber.txt |   449.4 ns | 0.80 ns | 0.67 ns | 0.19 ns |   448.1 ns |   449.0 ns |   449.4 ns |   449.9 ns |   450.4 ns | 2,224,989.5 |         - |
+| Amber_Part1 | Part 1     | Amber.txt | 1,957.3 ns | 3.08 ns | 2.73 ns | 0.73 ns | 1,954.5 ns | 1,955.0 ns | 1,956.8 ns | 1,958.8 ns | 1,963.4 ns |   510,899.8 |         - |
+|             |            |           |            |         |         |         |            |            |            |            |            |             |           |
+| Noe_Part1   | Part 1     | Noe.txt   |   467.0 ns | 1.07 ns | 1.00 ns | 0.26 ns |   465.5 ns |   466.1 ns |   467.1 ns |   467.9 ns |   468.6 ns | 2,141,408.5 |         - |
+| Amber_Part1 | Part 1     | Noe.txt   | 2,044.8 ns | 2.37 ns | 2.10 ns | 0.56 ns | 2,042.5 ns | 2,043.3 ns | 2,044.3 ns | 2,045.9 ns | 2,049.5 ns |   489,043.9 |         - |
+|             |            |           |            |         |         |         |            |            |            |            |            |             |           |
+| Amber_Part2 | Part 2     | Amber.txt |   860.4 ns | 1.74 ns | 1.63 ns | 0.42 ns |   857.8 ns |   859.3 ns |   860.1 ns |   861.9 ns |   862.9 ns | 1,162,238.3 |         - |
+| Noe_Part2   | Part 2     | Amber.txt | 1,618.5 ns | 5.43 ns | 5.07 ns | 1.31 ns | 1,612.7 ns | 1,614.2 ns | 1,618.5 ns | 1,621.6 ns | 1,627.9 ns |   617,864.0 |         - |
+|             |            |           |            |         |         |         |            |            |            |            |            |             |           |
+| Amber_Part2 | Part 2     | Noe.txt   |   911.4 ns | 1.77 ns | 1.65 ns | 0.43 ns |   909.0 ns |   909.9 ns |   911.9 ns |   912.4 ns |   914.8 ns | 1,097,257.7 |         - |
+| Noe_Part2   | Part 2     | Noe.txt   | 1,592.6 ns | 3.71 ns | 3.29 ns | 0.88 ns | 1,587.5 ns | 1,590.2 ns | 1,592.4 ns | 1,594.8 ns | 1,598.6 ns |   627,887.6 |         - |

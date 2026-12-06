@@ -10,7 +10,7 @@ public class Day02 : HappyPuzzleBase<int>
 	public override int SolvePart1(Input input)
 	{
 		// Precompute distances from one letter to any other
-		Span<byte> distances = new byte[26 * 26];
+		Span<byte> distances = stackalloc byte[26 * 26];
 		for (var i = 0; i < PATTERN.Length; i++)
 		{
 			var idx = (PATTERN[i] - 'a');
@@ -39,7 +39,7 @@ public class Day02 : HappyPuzzleBase<int>
 	public override int SolvePart2(Input input)
 	{
 		// Precompute distances from one letter to any other
-		Span<byte> distances = new byte[26 * 26];
+		Span<byte> distances = stackalloc byte[26 * 26];
 		for (var i = 0; i < PATTERN.Length; i++)
 		{
 			var idx = (PATTERN[i] - 'a');
