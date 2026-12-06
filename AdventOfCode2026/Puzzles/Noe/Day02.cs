@@ -4,33 +4,25 @@ namespace AdventOfCode2026.Puzzles.Noe;
 
 public class Day02 : HappyPuzzleBase<int>
 {
-	private readonly int[] _preComputedDistances = PrecomputeDistances();
-
 	private const string PATTERN = "roygbv";
+	private const string PRIORITY_PATTERN = "rvbgyoorvbgyyorvbggyorvbbgyorvvbgyor";
 
-	// Is this considered allocation? 
-	private static int[] PrecomputeDistances()
+	public override int SolvePart1(Input input)
 	{
-		var distances = new int[26 * 26];
+		// Precompute distances from one letter to any other
+		Span<byte> distances = new byte[26 * 26];
 		for (var i = 0; i < PATTERN.Length; i++)
 		{
 			var idx = (PATTERN[i] - 'a');
 			var startIndex = idx * 26;
-			distances[startIndex + idx] = PATTERN.Length;
-			for (var j = 1; j < PATTERN.Length; j++)
+			distances[startIndex + idx] = (byte) PATTERN.Length;
+			for (byte j = 1; j < PATTERN.Length; j++)
 			{
 				var endIndex = (PATTERN[(j + i) % PATTERN.Length] - 'a');
 				distances[startIndex + endIndex] = j;
 			}
 		}
 
-		return distances;
-	}
-
-	private const string PRIORITY_PATTERN = "rvbgyoorvbgyyorvbggyorvbbgyorvvbgyor";
-
-	public override int SolvePart1(Input input)
-	{
 		var span = input.Lines[0].AsSpan();
 		var distance = 0;
 		var current = 'r';
@@ -38,7 +30,7 @@ public class Day02 : HappyPuzzleBase<int>
 		{
 			var start = (current - 'a') * 26;
 			var end = span[i] - 'a';
-			distance += _preComputedDistances[start + end];
+			distance += distances[start + end];
 			current = span[i];
 		}
 		return distance;
@@ -46,6 +38,20 @@ public class Day02 : HappyPuzzleBase<int>
 
 	public override int SolvePart2(Input input)
 	{
+		// Precompute distances from one letter to any other
+		Span<byte> distances = new byte[26 * 26];
+		for (var i = 0; i < PATTERN.Length; i++)
+		{
+			var idx = (PATTERN[i] - 'a');
+			var startIndex = idx * 26;
+			distances[startIndex + idx] = (byte) PATTERN.Length;
+			for (byte j = 1; j < PATTERN.Length; j++)
+			{
+				var endIndex = (PATTERN[(j + i) % PATTERN.Length] - 'a');
+				distances[startIndex + endIndex] = j;
+			}
+		}
+
 		var distance = 0;
 		Span<int> counts = stackalloc int[26];
 		foreach (var c in input.Lines[0])
@@ -66,7 +72,7 @@ public class Day02 : HappyPuzzleBase<int>
 			}
 			counts[dest]--;
 			var start = (current - 'a') * 26;
-			distance += _preComputedDistances[start + dest];
+			distance += distances[start + dest];
 			current = (char) (dest + 'a');
 		}
 
