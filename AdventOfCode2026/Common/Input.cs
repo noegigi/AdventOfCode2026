@@ -6,6 +6,7 @@ public class Input
 {
 	private readonly string _fileName;
 	public string Text { get; }
+	public string FlattenedText { get; }
 	public byte[] Bytes { get; }
 	public string[] Lines { get; }
 	public Memory<string> Memory { get; }
@@ -16,6 +17,7 @@ public class Input
 		_fileName = fileName;
 
 		Text = text;
+		FlattenedText = text.Replace("\r", "").Replace("\n", "");
 		Lines = lines;
 		Enumerable = enumerable;
 		Memory = new Memory<string>(lines);
