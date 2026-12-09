@@ -15,7 +15,7 @@ public class Day05 : HappyPuzzleBase<int>
 		Backspace
 	}
 
-	private const int STR_SIZE = 3;
+	private const int STR_SIZE = 10;
 
 	[DebuggerDisplay("{OperationType} - {Number} : {Target}")]
 	private readonly struct Operation(OperationType operationType, byte number = 0, byte target = 0)
@@ -24,18 +24,6 @@ public class Day05 : HappyPuzzleBase<int>
 		public readonly byte Number = number;
 		public readonly byte Target = target;
 	};
-
-	public override int SolvePart1(Input input)
-	{
-		var text = input.Text.AsSpan();
-		Span<Operation> operations = stackalloc Operation[text.Count('[')];
-		ParseOperations(text, operations);
-
-		Span<byte> str = stackalloc byte[STR_SIZE];
-
-		var sum = 0;
-		return sum;
-	}
 
 	private static void ParseOperations(ReadOnlySpan<char> text, in Span<Operation> operations)
 	{
@@ -68,7 +56,44 @@ public class Day05 : HappyPuzzleBase<int>
 		};
 	}
 
-	private void ApplyOperation(in Operation operation, ref int value, ref Span<byte> str)
+	public override int SolvePart1(Input input)
+	{
+		var text = input.Text.AsSpan();
+		Span<Operation> operations = stackalloc Operation[text.Count('[')];
+		ParseOperations(text, operations);
+
+		Span<byte> str = stackalloc byte[STR_SIZE];
+		Span<byte> str2 = stackalloc byte[STR_SIZE];
+		Span<byte> str3 = stackalloc byte[STR_SIZE];
+		Span<bool> values = stackalloc bool[999999];
+		var sum = 0;
+		for (var i = 0; i < operations.Length; i++)
+		{
+			str.Clear();
+			var value = 0;
+			ApplyOperation(operations[i], ref value, ref str);
+			for (var j = 0; j < operations.Length; j++)
+			{
+				var value2 = value;
+				str.CopyTo(str2);
+				ApplyOperation(operations[j], ref value2, ref str2);
+				for (var k = 0; k < operations.Length; k++)
+				{
+					var value3 = value2;
+					str2.CopyTo(str3);
+					ApplyOperation(operations[k], ref value3, ref str3);
+					if (!values[value3])
+					{
+						values[value3] = true;
+						sum += value3;
+					}
+				}
+			}
+		}
+		return sum;
+	}
+
+	private static void ApplyOperation(in Operation operation, ref int value, ref Span<byte> str)
 	{
 		switch (operation.OperationType)
 		{
@@ -85,7 +110,12 @@ public class Day05 : HappyPuzzleBase<int>
 				value = ParseToInt(str);
 				break;
 			case OperationType.Replacement:
-				for (var i = 0; i < STR_SIZE; i++)
+				var i = 0;
+				while (i < str.Length - 1 && str[i] == 0)
+				{
+					i++;
+				}
+				for (; i < STR_SIZE; i++)
 				{
 					if (str[i] == operation.Number)
 					{
@@ -100,21 +130,48 @@ public class Day05 : HappyPuzzleBase<int>
 				value = value * 10 + operation.Number;
 				break;
 			case OperationType.Octal:
-				// TODO do octal thingy
+				value = GetOctalValue(value);
+				Stringify(value, ref str);
 				break;
 		}
 	}
 
+	private static int GetOctalValue(int deciNum)
+	{
+		int octalNum = 0, countval = 1;
+
+		while (deciNum != 0)
+		{
+			// decimals remainder is
+			// calculated
+			var remainder = deciNum % 8;
+
+			// storing the octalvalue
+			octalNum += remainder * countval;
+
+			// storing exponential value
+			countval *= 10;
+			deciNum /= 8;
+		}
+		return octalNum;
+	}
+
 	private static void Stringify(int value, ref Span<byte> dest)
 	{
-		dest[STR_SIZE - 3] = (byte) ((value / 100) % 10);
-		dest[STR_SIZE - 2] = (byte) ((value / 10) % 10);
-		dest[STR_SIZE - 1] = (byte) (value % 10);
+		for (var i = 0; i < dest.Length; i++)
+		{
+			dest[i] = (byte) (value / Math.Pow(10, dest.Length - i - 1) % 10);
+		}
 	}
 
 	private static int ParseToInt(in ReadOnlySpan<byte> str)
 	{
-		return str[0] * 100 + str[1] * 10 + str[3];
+		var val = 0;
+		for (var i = 0; i < str.Length; i++)
+		{
+			val += str[i] * (int) Math.Pow(10, str.Length - i - 1);
+		}
+		return val;
 	}
 
 	public override int SolvePart2(Input input)
