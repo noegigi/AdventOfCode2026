@@ -1,16 +1,24 @@
 ```
 
-BenchmarkDotNet v0.16.0-preview.2, Windows 11 (10.0.26300.9974)
-AMD Ryzen 7 7700X 4.50GHz, 1 CPU, 16 logical and 8 physical cores
-Memory: 31,1 GB Total, 17,58 GB Available
-.NET SDK 11.0.100
-  [Host]     : .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4
-  DefaultJob : .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4
+BenchmarkDotNet v0.16.0-preview.2, Windows 11 (10.0.26300.10248)
+AMD Ryzen 9 9900X 4.40GHz, 1 CPU, 24 logical and 12 physical cores
+Memory: 61,65 GB Total, 42,43 GB Available
+.NET SDK 11.0.101
+  [Host]     : .NET 11.0.1 (11.0.1, 11.0.126.57004), X64 RyuJIT x86-64-v4
+  DefaultJob : .NET 11.0.1 (11.0.1, 11.0.126.57004), X64 RyuJIT x86-64-v4
 
 
 ```
-| Method    | Categories | Input   | Mean     | Error    | StdDev   | StdErr   | Min      | Q1       | Median   | Q3       | Max      | Op/s     | Allocated |
-|---------- |----------- |-------- |---------:|---------:|---------:|---------:|---------:|---------:|---------:|---------:|---------:|---------:|----------:|
-| Noe_Part1 | Part 1     | Noe.txt | 58.05 μs | 0.074 μs | 0.058 μs | 0.017 μs | 57.93 μs | 58.02 μs | 58.05 μs | 58.09 μs | 58.13 μs | 17,226.4 |         - |
-|           |            |         |          |          |          |          |          |          |          |          |          |          |           |
-| Noe_Part2 | Part 2     | Noe.txt | 49.58 μs | 0.103 μs | 0.086 μs | 0.024 μs | 49.45 μs | 49.50 μs | 49.57 μs | 49.64 μs | 49.72 μs | 20,170.9 |         - |
+| Method      | Categories | Input     | Mean     | Error    | StdDev   | StdErr   | Min      | Q1       | Median   | Q3       | Max       | Op/s     | Allocated |
+|------------ |----------- |---------- |---------:|---------:|---------:|---------:|---------:|---------:|---------:|---------:|----------:|---------:|----------:|
+| Amber_Part1 | Part 1     | Amber.txt | 34.88 μs | 0.630 μs | 0.820 μs | 0.167 μs | 33.30 μs | 34.39 μs | 34.91 μs | 35.40 μs |  36.77 μs | 28,666.9 |         - |
+| Noe_Part1   | Part 1     | Amber.txt | 48.20 μs | 0.827 μs | 0.773 μs | 0.200 μs | 46.77 μs | 47.81 μs | 48.17 μs | 48.64 μs |  49.67 μs | 20,745.6 |         - |
+|             |            |           |          |          |          |          |          |          |          |          |           |          |           |
+| Amber_Part1 | Part 1     | Noe.txt   | 36.34 μs | 0.701 μs | 0.750 μs | 0.177 μs | 34.87 μs | 35.77 μs | 36.48 μs | 36.80 μs |  37.78 μs | 27,519.4 |         - |
+| Noe_Part1   | Part 1     | Noe.txt   | 49.32 μs | 0.979 μs | 1.088 μs | 0.250 μs | 47.70 μs | 48.50 μs | 49.30 μs | 50.02 μs |  51.97 μs | 20,277.2 |         - |
+|             |            |           |          |          |          |          |          |          |          |          |           |          |           |
+| Amber_Part2 | Part 2     | Amber.txt | 37.11 μs | 0.590 μs | 0.523 μs | 0.140 μs | 36.24 μs | 36.87 μs | 37.03 μs | 37.36 μs |  38.08 μs | 26,949.4 |         - |
+| Noe_Part2   | Part 2     | Amber.txt | 94.56 μs | 1.997 μs | 5.763 μs | 0.588 μs | 79.52 μs | 90.11 μs | 94.98 μs | 98.81 μs | 110.85 μs | 10,575.5 |         - |
+|             |            |           |          |          |          |          |          |          |          |          |           |          |           |
+| Amber_Part2 | Part 2     | Noe.txt   | 28.68 μs | 0.551 μs | 0.516 μs | 0.133 μs | 27.82 μs | 28.24 μs | 28.95 μs | 29.06 μs |  29.36 μs | 34,865.3 |         - |
+| Noe_Part2   | Part 2     | Noe.txt   | 72.78 μs | 1.436 μs | 1.966 μs | 0.386 μs | 69.80 μs | 71.49 μs | 72.44 μs | 73.87 μs |  77.62 μs | 13,739.4 |         - |
