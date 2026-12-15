@@ -29,30 +29,25 @@ public class Day07 : HappyPuzzleBase<(int x, int y)>
 	{
 		Span<int> edgeDescriptors = stackalloc int[input.Lines.Length * 5];
 
-		ParseEdgeDescriptors(input.Lines, ref edgeDescriptors);
+		Part1_ParseEdgeDescriptors(input.Lines, ref edgeDescriptors);
 
 		const int shovelNodeId = ('S' - 'A') * 26 * 26 * 26 * 26 * 26 + ('H' - 'A') * 26 * 26 * 26 * 26 + ('O' - 'A') * 26 * 26 * 26 + ('V' - 'A') * 26 * 26 + ('E' - 'A') * 26 + ('L' - 'A');
 
-		return TraverseGraph(ref edgeDescriptors, shovelNodeId);
+		return Part1_TraverseGraph(ref edgeDescriptors, shovelNodeId);
 	}
 
-	public override (int x, int y) SolvePart2(Input input)
-	{
-		throw new NotImplementedException();
-	}
-
-	private static void ParseEdgeDescriptors(string[] edgeDescriptorsText, scoped ref Span<int> edgeDescriptors)
+	private static void Part1_ParseEdgeDescriptors(string[] edgeDescriptorsText, scoped ref Span<int> edgeDescriptors)
 	{
 		var i = 0;
 		foreach (var edgeDescriptorString in edgeDescriptorsText)
 		{
 			var edgeDescriptorSlice = edgeDescriptors.Slice(i, 5);
-			ParseSingularEdge(edgeDescriptorString, ref edgeDescriptorSlice);
+			Part1_ParseSingularEdge(edgeDescriptorString, ref edgeDescriptorSlice);
 			i += 5;
 		}
 	}
 
-	private static void ParseSingularEdge(string edgeDescriptorString, scoped ref Span<int> edgeDescriptor)
+	private static void Part1_ParseSingularEdge(string edgeDescriptorString, scoped ref Span<int> edgeDescriptor)
 	{
 		var i = 0;
 
@@ -149,7 +144,7 @@ public class Day07 : HappyPuzzleBase<(int x, int y)>
 		}
 	}
 
-	private static (int x, int y) TraverseGraph(ref Span<int> edgeDescriptors, int nodeId)
+	private static (int x, int y) Part1_TraverseGraph(ref Span<int> edgeDescriptors, int nodeId)
 	{
 		var i = 0;
 		for (; i < edgeDescriptors.Length; i += 5)
@@ -167,15 +162,20 @@ public class Day07 : HappyPuzzleBase<(int x, int y)>
 			case 1:
 				return (edgeDescriptors[i + 2], edgeDescriptors[i + 3]);
 			case 2:
-				var referenceCoordinates = TraverseGraph(ref edgeDescriptors, edgeDescriptors[i + 2]);
+				var referenceCoordinates = Part1_TraverseGraph(ref edgeDescriptors, edgeDescriptors[i + 2]);
 				return (referenceCoordinates.x + edgeDescriptors[i + 3], referenceCoordinates.y + edgeDescriptors[i + 4]);
 			case 3:
-				var referenceCoordinate1 = TraverseGraph(ref edgeDescriptors, edgeDescriptors[i+2]);
-				var referenceCoordinate2 = TraverseGraph(ref edgeDescriptors, edgeDescriptors[i+3]);
+				var referenceCoordinate1 = Part1_TraverseGraph(ref edgeDescriptors, edgeDescriptors[i+2]);
+				var referenceCoordinate2 = Part1_TraverseGraph(ref edgeDescriptors, edgeDescriptors[i+3]);
 				return ((referenceCoordinate1.x + referenceCoordinate2.x) / 2, (referenceCoordinate1.y + referenceCoordinate2.y) / 2);
 			default:
 				throw new UnreachableException();
 		}
+	}
+
+	public override (int x, int y) SolvePart2(Input input)
+	{
+		throw new NotImplementedException();
 	}
 
 	[Conditional("DEBUG")]
